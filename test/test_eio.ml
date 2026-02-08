@@ -65,7 +65,8 @@ let test01 =
     | Ok v -> v
     | Error (`Msg err) -> failwith err in
   let body = Eio.Stream.create max_int in
-  Eio.Stream.add body truncated_request01 ;
+  Eio.Stream.add body (Some truncated_request01) ;
+  Eio.Stream.add body None ;
   let th =
     Multipart_form_eio.stream ~sw ~identify:(always ()) body content_type
     |> fst
@@ -87,7 +88,8 @@ let test02 =
     | Ok v -> v
     | Error (`Msg err) -> failwith err in
   let body = Eio.Stream.create max_int in
-  Eio.Stream.add body truncated_request02 ;
+  Eio.Stream.add body (Some truncated_request02) ;
+  Eio.Stream.add body None ;
   let th =
     Multipart_form_eio.stream ~sw ~identify:(always ()) body content_type
     |> fst

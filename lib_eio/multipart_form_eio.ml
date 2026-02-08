@@ -35,7 +35,7 @@ let stream ~sw ?(bounds = 10) ~identify stream content_type =
         go ()
     | exception Queue.Empty -> (
         let data =
-          match Eio.Stream.take stream with "" -> `Eof | s -> `String s in
+          match Eio.Stream.take stream with None -> `Eof | Some s -> `String s in
         match parse data with
         | `Continue ->
             go ()
